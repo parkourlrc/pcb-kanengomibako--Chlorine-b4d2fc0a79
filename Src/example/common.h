@@ -6,9 +6,9 @@
 using std::string;
 
 /*
-Chlorine v0.2 2026.04.08
-STM32CubeIDE 2.1.1
-STM32CubeMX 6.17.0
+Chlorine v0.3 2026.07.04
+STM32CubeIDE 2.2.0
+STM32CubeMX 6.18.0
 STM32Cube FW_H7 V1.13.0
 */
 
@@ -39,17 +39,6 @@ STM32Cube FW_H7 V1.13.0
 
 // 円周率
 #define PI 3.14159265359f
-
-// 最小値、最大値、絶対値関数
-#ifndef min
-#define min(x, a) ((x) < (a) ? (x) : (a))
-#endif
-#ifndef max
-#define max(x, b) ((x) > (b) ? (x) : (b))
-#endif
-#ifndef abs
-#define abs(x) ((x) > 0 ? (x) : -(x))
-#endif
 
 // 最小値a、最大値bでクリップ
 #define clip(x, a, b) (((x) < (a) ? (a) : (x)) > (b) ? (b) : ((x) < (a) ? (a) : (x)))

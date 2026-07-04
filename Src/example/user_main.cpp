@@ -765,7 +765,7 @@ void mainProcess(uint16_t start_sample) // <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
   footSwProcess0(); // 左フットスイッチ処理
   footSwProcess1(); // 右フットスイッチ処理
   swProcess(callbackCount % 8); // 割り込みごとにスイッチ処理するが、スイッチ1つずつを順番に行う
-  cpuUsageCycleMax[fxNum] = max(cpuUsageCycleMax[fxNum], DWT->CYCCNT); // CPU使用率計算用
+  cpuUsageCycleMax[fxNum] = std::max(cpuUsageCycleMax[fxNum], (uint32_t)DWT->CYCCNT); // CPU使用率計算用
   if (fxChangeFlag) fxChange(); // エフェクト変更 ※ディレイメモリ確保前に信号処理に進まないように割り込み内で行う
 
 }

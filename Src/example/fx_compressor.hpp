@@ -121,7 +121,7 @@ public:
       float th = param[THRESHOLD]; // スレッショルド 一時変数
       float dbGain = 0.0f; // コンプレッション(音量圧縮)幅 dB
 
-      float env = abs(fxL);      // エンベロープ
+      float env = std::abs(fxL);      // エンベロープ
       env = lpfEnv.process(env); // 絶対値とLPFでエンベロープ取得
       env = gainToDb(env);       // dB換算
 

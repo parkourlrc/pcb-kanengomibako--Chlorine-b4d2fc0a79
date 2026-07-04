@@ -117,7 +117,7 @@ public:
     {
       float fxL = xL[i];
 
-      float env = abs(fxL);
+      float env = std::abs(fxL);
       env = lpf1.process(env); // 絶対値とLPFでエンベロープ取得
       env = gainToDb(env);     // dB換算
       env = env + param[SENS]; // SENSITIVITY 感度(エンベロープ補正)
