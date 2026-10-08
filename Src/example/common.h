@@ -6,7 +6,7 @@
 using std::string;
 
 /*
-Chlorine v0.4 2026.08.08
+Chlorine v0.5 2026.10.08
 STM32CubeIDE 2.2.0
 STM32CubeMX 6.18.0
 STM32Cube FW_H7 V1.13.0

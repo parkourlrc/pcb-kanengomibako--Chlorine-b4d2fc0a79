@@ -81,8 +81,9 @@ void ST7735_Unselect() {
 
 static void ST7735_Reset() {
     HAL_GPIO_WritePin(ST7735_RES_GPIO_Port, ST7735_RES_Pin, GPIO_PIN_RESET);
-    HAL_Delay(50);
+    HAL_Delay(20);
     HAL_GPIO_WritePin(ST7735_RES_GPIO_Port, ST7735_RES_Pin, GPIO_PIN_SET);
+    HAL_Delay(120); // Sleep Out command cannot be sent for 120msec
 }
 
 static void ST7735_WriteCommand(uint8_t cmd) {
@@ -138,8 +139,9 @@ static void ST7735_SetAddressWindow(uint8_t x0, uint8_t y0, uint8_t x1, uint8_t 
 }
 
 void ST7735_Init() {
-    ST7735_Select();
+    ST7735_Unselect();
     ST7735_Reset();
+    ST7735_Select();
     ST7735_ExecuteCommandList(init_cmds1);
     ST7735_ExecuteCommandList(init_cmds2);
     ST7735_ExecuteCommandList(init_cmds3);
